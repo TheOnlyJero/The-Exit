@@ -1,4 +1,4 @@
-export const VERSION = "0.7.0";
+export const VERSION = "0.7.1";
 
 // How far each corridor copy sits from the one before. The group shift moves by this.
 export const MODULE_STEP = { x: 29, z: 17 };

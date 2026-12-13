@@ -293,7 +293,7 @@ def write_blocks():
             components.update({
                 "minecraft:geometry": f"geometry.anomaly_panel_{side}",
                 "minecraft:material_instances": {
-                    "*": {"texture": f"anomaly:{name}", "render_method": "alpha_test", "ambient_occlusion": False}
+                    "*": {"texture": f"anomaly:{name}", "render_method": "alpha_test", "ambient_occlusion": 0.0}
                 },
                 "minecraft:collision_box": False,
                 "minecraft:selection_box": False,
