@@ -7,11 +7,11 @@ https://app.notion.com/p/435200c1dabe8172b17ad6810b893dac
 Bedrock 26.70, `@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0. No Beta APIs, custom dimensions or JSON UI.
 
 ## Build
-`python3 tools/package.py` writes `dist/anomaly.mcaddon`.
+`python3 tools/build_structures.py` regenerates the structures. `python3 tools/package.py` writes `dist/anomaly.mcaddon`.
 
 ## Milestone 1 status
 - [x] Step 1: packs, manifests, load check (not yet tested in-game)
-- [ ] Test zone and 5-copy corridor
+- [x] Step 2: ticket gates and 5-copy corridor (not yet tested in-game). Booth and clock wait for references
 - [ ] Group shift
 - [ ] Logbook and report form
 - [ ] Anomaly registry and 3 anomalies
