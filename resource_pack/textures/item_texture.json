@@ -1,0 +1,8 @@
+{
+  "resource_pack_name": "anomaly",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "anomaly:logbook": { "textures": "textures/items/logbook" },
+    "anomaly:logbook_open": { "textures": "textures/items/logbook_open" }
+  }
+}

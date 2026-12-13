@@ -10,3 +10,5 @@ tile.anomaly:light_x.name=Station Light X
 tile.anomaly:light_z.name=Station Light Z
 tile.anomaly:wall_base.name=Station Wall Base
 tile.anomaly:wall_tile.name=Station Wall Tile
+item.anomaly:logbook=Logbook
+item.anomaly:logbook_open=Logbook

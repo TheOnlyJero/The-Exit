@@ -252,6 +252,7 @@ def write_blocks():
         "texture_name": "atlas.terrain",
         "texture_data": {f"anomaly:{t}": {"textures": f"textures/blocks/{t}"} for t in sorted(textures)},
     })
+    names += ["item.anomaly:logbook=Logbook", "item.anomaly:logbook_open=Logbook"]
     (rp / "texts").mkdir(exist_ok=True)
     (rp / "texts" / "en_US.lang").write_text("\n".join(names) + "\n")
     write_json(rp / "texts" / "languages.json", ["en_US"])
