@@ -4,26 +4,26 @@
     "name": "Anomaly BP",
     "description": "Anomaly horror prototype",
     "uuid": "f8193f8e-7450-4b5e-94fb-19251f074297",
-    "version": [0, 8, 0],
+    "version": [0, 8, 1],
     "min_engine_version": [1, 26, 70]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "10e545d1-2e89-4f20-93e4-9fa017a91d64",
-      "version": [0, 8, 0]
+      "version": [0, 8, 1]
     },
     {
       "type": "script",
       "language": "javascript",
       "entry": "scripts/main.js",
       "uuid": "8efd353e-a972-4981-ad79-031aea442a16",
-      "version": [0, 8, 0]
+      "version": [0, 8, 1]
     }
   ],
   "dependencies": [
     { "module_name": "@minecraft/server", "version": "2.12.0" },
     { "module_name": "@minecraft/server-ui", "version": "2.4.0" },
-    { "uuid": "11e7e280-41fe-47b7-abeb-731ce6d8bef5", "version": [0, 8, 0] }
+    { "uuid": "11e7e280-41fe-47b7-abeb-731ce6d8bef5", "version": [0, 8, 1] }
   ]
 }

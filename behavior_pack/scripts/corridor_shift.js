@@ -20,7 +20,7 @@ function move(entity, dir, dimension) {
   const { x, y, z } = entity.location;
   entity.teleport(
     { x: x + dir * MODULE_STEP.x, y, z: z + dir * MODULE_STEP.z },
-    { dimension, rotation: entity.getRotation(), keepVelocity: true },
+    { dimension, rotation: entity.getRotation() },
   );
 }
 
