@@ -1,0 +1,11 @@
+{
+  "id": "flickering_lamp",
+  "tier": 1,
+  "category": "atmosphere",
+  "zone": "main_corridor",
+  "slot": 2,
+  "apply": { "structure": "anomaly:flickering_lamp" },
+  "revert": { "structure": "clean:main_corridor_2" },
+  "flicker": [6, 30, 4, 4],
+  "tell": "One hall lamp flickers in a steady pattern"
+}

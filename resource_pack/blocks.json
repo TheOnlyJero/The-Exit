@@ -10,6 +10,12 @@
   "anomaly:ceiling_z": {
     "sound": "stone"
   },
+  "anomaly:clock": {
+    "sound": "stone"
+  },
+  "anomaly:clock_wrong": {
+    "sound": "stone"
+  },
   "anomaly:floor_0000": {
     "sound": "stone"
   },
@@ -31,7 +37,22 @@
   "anomaly:light_x": {
     "sound": "stone"
   },
+  "anomaly:light_x_off": {
+    "sound": "stone"
+  },
   "anomaly:light_z": {
+    "sound": "stone"
+  },
+  "anomaly:poster_bl": {
+    "sound": "stone"
+  },
+  "anomaly:poster_br": {
+    "sound": "stone"
+  },
+  "anomaly:poster_tl": {
+    "sound": "stone"
+  },
+  "anomaly:poster_tr": {
     "sound": "stone"
   },
   "anomaly:wall_base": {

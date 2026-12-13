@@ -1,5 +1,6 @@
 import { system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
+import { applyAnomaly, forgetAnomaly, resumeAnomaly, revertAnomaly } from "./anomalies.js";
 import { VERSION } from "./config.js";
 import { resetShift, startCorridorShift, toggleShiftDebug } from "./corridor_shift.js";
 import { ensureLogbook, setReportHandler, startLogbook } from "./report_form.js";
@@ -14,10 +15,18 @@ world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
   if (initialSpawn) player.sendMessage(statusLine());
 });
 
-system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
+system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity }) => {
   if (id === "anomaly:ping") world.sendMessage(statusLine());
   if (id === "anomaly:debug") {
     world.sendMessage(`[Anomaly] Shift debug ${toggleShiftDebug() ? "on" : "off"}.`);
+  }
+  if (id === "anomaly:apply") {
+    const done = applyAnomaly(message.trim());
+    world.sendMessage(done ? `[Anomaly] Applied ${message.trim()}.` : "[Anomaly] Unknown id, or no Station yet.");
+  }
+  if (id === "anomaly:revert") {
+    revertAnomaly();
+    world.sendMessage("[Anomaly] Station is clean.");
   }
   if (id !== "anomaly:setup") return;
   if (sourceEntity?.typeId !== "minecraft:player") {
@@ -25,6 +34,7 @@ system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
     return;
   }
   try {
+    forgetAnomaly();
     buildStation(sourceEntity);
     resetShift();
     world.getAllPlayers().forEach(ensureLogbook);
@@ -40,3 +50,4 @@ startLogbook();
 setReportHandler((player, [, zone], [, category]) => {
   world.sendMessage(`[Anomaly] ${player.name} logged: ${zone} / ${category}`);
 });
+world.afterEvents.worldLoad.subscribe(resumeAnomaly);

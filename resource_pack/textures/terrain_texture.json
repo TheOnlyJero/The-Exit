@@ -8,6 +8,12 @@
     "anomaly:ceiling_z": {
       "textures": "textures/blocks/ceiling_z"
     },
+    "anomaly:clock": {
+      "textures": "textures/blocks/clock"
+    },
+    "anomaly:clock_wrong": {
+      "textures": "textures/blocks/clock_wrong"
+    },
     "anomaly:floor_0000": {
       "textures": "textures/blocks/floor_0000"
     },
@@ -29,8 +35,23 @@
     "anomaly:light_x": {
       "textures": "textures/blocks/light_x"
     },
+    "anomaly:light_x_off": {
+      "textures": "textures/blocks/light_x_off"
+    },
     "anomaly:light_z": {
       "textures": "textures/blocks/light_z"
+    },
+    "anomaly:poster_bl": {
+      "textures": "textures/blocks/poster_bl"
+    },
+    "anomaly:poster_br": {
+      "textures": "textures/blocks/poster_br"
+    },
+    "anomaly:poster_tl": {
+      "textures": "textures/blocks/poster_tl"
+    },
+    "anomaly:poster_tr": {
+      "textures": "textures/blocks/poster_tr"
     },
     "anomaly:wall_base": {
       "textures": "textures/blocks/wall_base"

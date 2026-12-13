@@ -1,0 +1,10 @@
+{
+  "id": "clock_wrong_time",
+  "tier": 1,
+  "category": "object",
+  "zone": "ticket_gates",
+  "slot": 2,
+  "apply": { "structure": "anomaly:clock_wrong_time" },
+  "revert": { "structure": "clean:ticket_gates_2" },
+  "tell": "The clock at the gates reads 3:00 instead of 10:10"
+}

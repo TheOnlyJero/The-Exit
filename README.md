@@ -7,14 +7,14 @@ https://app.notion.com/p/435200c1dabe8172b17ad6810b893dac
 Bedrock 26.70, `@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0. No Beta APIs, custom dimensions or JSON UI.
 
 ## Build
-`python3 tools/build_structures.py` regenerates the structures and block files. `CODIXEL=<codixel>/core/pixel.js node tools/build_textures.js` redraws the block textures, and `tools/build_items.js` the Logbook icons. `python3 tools/package.py` writes `dist/anomaly.mcaddon`.
+`python3 tools/build_structures.py` regenerates the structures and block files, then `python3 tools/build_registry.py` rebuilds `registry.js`. `CODIXEL=<codixel>/core/pixel.js node tools/build_textures.js` redraws the block textures, and `tools/build_items.js` the Logbook icons. `python3 tools/package.py` writes `dist/anomaly.mcaddon`.
 
 ## Milestone 1 status
 - [x] Step 1: packs, manifests, load check (not yet tested in-game)
 - [x] Step 2: ticket gates, custom blocks and 5 zigzag corridor copies (not yet tested in-game). Booth and clock wait for references
 - [x] Step 3: group shift (simulated, not yet tested in-game). `/scriptevent anomaly:debug` shows copy and shift counts
 - [x] Step 4: Logbook item (open icon while the form is up) and two-step report form (not yet tested in-game)
-- [ ] Anomaly registry and 3 anomalies
+- [x] Step 5: anomaly registry and 3 anomalies (not yet tested in-game). `/scriptevent anomaly:apply <id>` and `anomaly:revert`
 - [ ] Run manager, strike feedback, saved state
 
 ## Decisions made after the design doc (2026-12-13)

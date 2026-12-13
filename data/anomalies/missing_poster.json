@@ -1,0 +1,10 @@
+{
+  "id": "missing_poster",
+  "tier": 1,
+  "category": "object",
+  "zone": "main_corridor",
+  "slot": 1,
+  "apply": { "structure": "anomaly:missing_poster" },
+  "revert": { "structure": "clean:main_corridor_1" },
+  "tell": "The middle poster in the hall is gone"
+}

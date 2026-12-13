@@ -6,7 +6,7 @@ import json
 import pathlib
 import struct
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / "behavior_pack" / "structures" / "station"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "behavior_pack" / "structures"
 BLOCK_VERSION = (1 << 24) | (26 << 16) | (70 << 8)  # 1.26.70
 
 BYTE, INT, STRING, LIST, COMPOUND = 1, 3, 8, 9, 10
@@ -53,7 +53,7 @@ class Box:
                 for z in zs:
                     self.set(x, y, z, name, **states)
 
-    def save(self, filename):
+    def save(self, filename, folder="station"):
         sx, sy, sz = self.size
         palette, indices = [], []
         for x in range(sx):
@@ -87,8 +87,8 @@ class Box:
             }),
             "structure_world_origin": (LIST, (INT, [0, 0, 0])),
         }
-        OUT.mkdir(parents=True, exist_ok=True)
-        (OUT / filename).write_bytes(struct.pack("<b", COMPOUND) + text("") + payload(COMPOUND, root))
+        (OUT / folder).mkdir(parents=True, exist_ok=True)
+        (OUT / folder / filename).write_bytes(struct.pack("<b", COMPOUND) + text("") + payload(COMPOUND, root))
 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -154,6 +154,39 @@ def door(box, x, z, facing):
                 upper_block_bit=upper, minecraft__cardinal_direction=facing)
 
 
+CLOCK = (7, 3, 6)  # gates coordinates
+
+
+def poster(box, x, z):
+    """2 x 2 painting on the wall behind (x, z); the viewer's left is the lower x."""
+    for dx, side in ((0, "l"), (1, "r")):
+        box.set(x + dx, 3, z, custom(f"poster_t{side}"))
+        box.set(x + dx, 2, z, custom(f"poster_b{side}"))
+
+
+def slots():
+    """Writes the clean and altered piece of every anomaly slot, and where they go."""
+    def piece(name, folder, size, cells):
+        box = Box(*size)
+        for at, block in cells.items():
+            box.set(*at, custom(block))
+        box.save(f"{name}.mcstructure", folder)
+
+    painting = {(x, y, 0): f"poster_{'bt'[y]}{'lr'[x]}" for x in (0, 1) for y in (0, 1)}
+    piece("ticket_gates_2", "clean", (1, 1, 1), {(0, 0, 0): "clock"})
+    piece("clock_wrong_time", "anomaly", (1, 1, 1), {(0, 0, 0): "clock_wrong"})
+    piece("main_corridor_1", "clean", (2, 2, 1), painting)
+    piece("missing_poster", "anomaly", (2, 2, 1), {})
+    piece("main_corridor_2", "clean", (1, 1, 3), {(0, 0, z): "light_x" for z in range(3)})
+    piece("flickering_lamp", "anomaly", (1, 1, 3), {(0, 0, z): "light_x_off" for z in range(3)})
+    # relative to the first corridor copy; corridor slots repeat in every copy
+    write_json(ROOT / "tools" / "slots.json", {
+        "ticket_gates_2": {"x": -2 + CLOCK[0], "y": CLOCK[1], "z": -8 + CLOCK[2], "everyCopy": False},
+        "main_corridor_1": {"x": 16, "y": 2, "z": 6, "everyCopy": True},
+        "main_corridor_2": {"x": 15, "y": 6, "z": 7, "everyCopy": True},
+    })
+
+
 def corridor():
     """One zigzag copy. Box X runs from -2 to 35 in module coordinates."""
     box, dx = Box(38, HEIGHT, 17, void=True), 2
@@ -178,6 +211,8 @@ def corridor():
         lamp(box, x + dx, 8, "z")
     lamp(box, 31 + dx, 8, "x")
     lamp(box, 31 + dx, 13, "x")
+    for x in (9, 16, 23):
+        poster(box, x + dx, 6)
     return box
 
 
@@ -195,6 +230,7 @@ def gates():
         box.set(x, 2, 4, "black_carpet")
     for x in (3, 7):  # arms on the two side lanes; the middle lane stays open
         box.set(x, 1, 4, "end_rod", facing_direction=4)
+    box.set(*CLOCK, custom("clock"))
     for z in (2, 5):
         lamp(box, 3, z, "x", lights=(3, 4))
     return box
@@ -218,6 +254,22 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
+def write_panels():
+    def panel(side, z):
+        face = {"uv": [0, 0], "uv_size": [16, 16]}
+        return {
+            "description": {"identifier": f"geometry.anomaly_panel_{side}", "texture_width": 16, "texture_height": 16},
+            "bones": [{"name": "panel", "pivot": [0, 0, 0], "cubes": [
+                {"origin": [-8, 0, z], "size": [16, 16, 0.5], "uv": {"north": face, "south": face}}
+            ]}],
+        }
+
+    write_json(ROOT / "resource_pack" / "models" / "blocks" / "anomaly_panels.geo.json", {
+        "format_version": "1.12.0",
+        "minecraft:geometry": [panel("north", -8), panel("south", 7.5)],
+    })
+
+
 def write_blocks():
     textures, names, sounds = set(), [], {}
     for name in sorted(USED):
@@ -233,8 +285,20 @@ def write_blocks():
                 face: {"texture": f"anomaly:{t}", "render_method": "opaque"} for face, t in faces.items()
             },
         }
-        if name.startswith("light_"):
+        if name in ("light_x", "light_z"):
             components["minecraft:light_emission"] = 15
+        if name.startswith(("poster_", "clock")):
+            # posters hang on a wall to their north, the clock on a wall to its south
+            side = "north" if name.startswith("poster_") else "south"
+            components.update({
+                "minecraft:geometry": f"geometry.anomaly_panel_{side}",
+                "minecraft:material_instances": {
+                    "*": {"texture": f"anomaly:{name}", "render_method": "alpha_test", "ambient_occlusion": False}
+                },
+                "minecraft:collision_box": False,
+                "minecraft:selection_box": False,
+                "minecraft:light_dampening": 0,
+            })
         write_json(ROOT / "behavior_pack" / "blocks" / f"{name}.json", {
             "format_version": "1.26.70",
             "minecraft:block": {
@@ -263,4 +327,6 @@ if __name__ == "__main__":
     gates().save("gates.mcstructure")
     corridor().save("corridor_module.mcstructure")
     end_cap().save("end_cap.mcstructure")
+    slots()
+    write_panels()
     write_blocks()

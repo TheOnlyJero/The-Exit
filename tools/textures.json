@@ -1,6 +1,8 @@
 [
   "ceiling_x",
   "ceiling_z",
+  "clock",
+  "clock_wrong",
   "floor_0000",
   "floor_00d0",
   "floor_00hh",
@@ -8,7 +10,12 @@
   "floor_v0dh",
   "floor_v0v0",
   "light_x",
+  "light_x_off",
   "light_z",
+  "poster_bl",
+  "poster_br",
+  "poster_tl",
+  "poster_tr",
   "wall_base",
   "wall_tile"
 ]

@@ -1,0 +1,20 @@
+{
+  "ticket_gates_2": {
+    "x": 5,
+    "y": 3,
+    "z": -2,
+    "everyCopy": false
+  },
+  "main_corridor_1": {
+    "x": 16,
+    "y": 2,
+    "z": 6,
+    "everyCopy": true
+  },
+  "main_corridor_2": {
+    "x": 15,
+    "y": 6,
+    "z": 7,
+    "everyCopy": true
+  }
+}
