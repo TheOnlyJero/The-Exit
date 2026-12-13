@@ -2,8 +2,9 @@ import { system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { applyAnomaly, forgetAnomaly, resumeAnomaly, revertAnomaly } from "./anomalies.js";
 import { VERSION } from "./config.js";
-import { resetShift, startCorridorShift, toggleShiftDebug } from "./corridor_shift.js";
-import { ensureLogbook, setReportHandler, startLogbook } from "./report_form.js";
+import { startCorridorShift, toggleShiftDebug } from "./corridor_shift.js";
+import { setReportHandler, startLogbook } from "./report_form.js";
+import { report, runStatus, startRun, startRunManager } from "./run_manager.js";
 import { buildStation } from "./station.js";
 
 function statusLine() {
@@ -28,6 +29,8 @@ system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity }) 
     revertAnomaly();
     world.sendMessage("[Anomaly] Station is clean.");
   }
+  if (id === "anomaly:status") world.sendMessage(`[Anomaly] ${runStatus()}`);
+  if (id === "anomaly:restart" && !startRun()) world.sendMessage("[Anomaly] Build the Station first.");
   if (id !== "anomaly:setup") return;
   if (sourceEntity?.typeId !== "minecraft:player") {
     world.sendMessage("[Anomaly] Run setup as a player.");
@@ -36,9 +39,8 @@ system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity }) 
   try {
     forgetAnomaly();
     buildStation(sourceEntity);
-    resetShift();
-    world.getAllPlayers().forEach(ensureLogbook);
     world.sendMessage("[Anomaly] Station built.");
+    startRun();
   } catch (error) {
     world.sendMessage(`[Anomaly] Setup failed: ${error}`);
   }
@@ -46,8 +48,6 @@ system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity }) 
 
 startCorridorShift();
 startLogbook();
-// Until the run manager exists (step 6), reports are only echoed to chat.
-setReportHandler((player, [, zone], [, category]) => {
-  world.sendMessage(`[Anomaly] ${player.name} logged: ${zone} / ${category}`);
-});
+setReportHandler(report);
+startRunManager();
 world.afterEvents.worldLoad.subscribe(resumeAnomaly);

@@ -15,7 +15,9 @@ Bedrock 26.70, `@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0. No Beta
 - [x] Step 3: group shift (simulated, not yet tested in-game). `/scriptevent anomaly:debug` shows copy and shift counts
 - [x] Step 4: Logbook item (open icon while the form is up) and two-step report form (not yet tested in-game)
 - [x] Step 5: anomaly registry and 3 anomalies (not yet tested in-game). `/scriptevent anomaly:apply <id>` and `anomaly:revert`
-- [ ] Run manager, strike feedback, saved state
+- [x] Step 6: run manager and `/function anomaly` help (simulated, not yet tested in-game). Run state is already saved in world dynamic properties
+- [ ] Step 7: strike sound, title, action-bar counter
+- [ ] Step 8: check the saved run across a world reload
 
 ## Decisions made after the design doc (2026-12-13)
 1. Corridor shift triggers only when crossing module 3 to 4 or 2 to 1, at most twice each way per trip, then lets players through.
@@ -40,3 +42,9 @@ Bedrock 26.70, `@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0. No Beta
 ## Group shift rules
 - A trip ends when the whole party is at one end (gates resets the back-shift count, copy 5 the forward count).
 - A shift is held while anyone would see the gates or the last door before or after it.
+
+## Run rules
+- Setup starts a walk-through (round 0). Walking to the last door starts round 1.
+- Reaching the last door claims the Station is clean.
+- After a wrong call the round number stays and the Station is rolled again.
+- The first report after a new round counts.

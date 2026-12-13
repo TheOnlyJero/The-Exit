@@ -24,7 +24,7 @@ export const CATEGORIES = [
 
 const reading = new Set(); // players with the form open
 const readyAt = new Map(); // player id -> tick when they may report again
-let onReport = (player, zone, category) => {};
+let onReport = (player, zone, category, openedAt) => {};
 
 /** The run manager registers here to receive reports. */
 export const setReportHandler = (handler) => (onReport = handler);
@@ -79,6 +79,7 @@ async function openLogbook(player) {
     return;
   }
   reading.add(player.id);
+  const openedAt = system.currentTick;
   try {
     inventoryOf(player).setItem(player.selectedSlotIndex, makeBook(OPEN));
     const zone = await ask(player, "Where is it?", ZONES);
@@ -86,7 +87,7 @@ async function openLogbook(player) {
     const category = await ask(player, "What changed?", CATEGORIES);
     if (!category) return;
     readyAt.set(player.id, system.currentTick + COOLDOWN_TICKS);
-    onReport(player, zone, category);
+    onReport(player, zone, category, openedAt);
   } finally {
     reading.delete(player.id);
     if (player.isValid) closeBook(player);
