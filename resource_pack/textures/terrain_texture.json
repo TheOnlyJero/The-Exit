@@ -1,0 +1,42 @@
+{
+  "resource_pack_name": "anomaly",
+  "texture_name": "atlas.terrain",
+  "texture_data": {
+    "anomaly:ceiling_x": {
+      "textures": "textures/blocks/ceiling_x"
+    },
+    "anomaly:ceiling_z": {
+      "textures": "textures/blocks/ceiling_z"
+    },
+    "anomaly:floor_0000": {
+      "textures": "textures/blocks/floor_0000"
+    },
+    "anomaly:floor_00d0": {
+      "textures": "textures/blocks/floor_00d0"
+    },
+    "anomaly:floor_00hh": {
+      "textures": "textures/blocks/floor_00hh"
+    },
+    "anomaly:floor_glare": {
+      "textures": "textures/blocks/floor_glare"
+    },
+    "anomaly:floor_v0dh": {
+      "textures": "textures/blocks/floor_v0dh"
+    },
+    "anomaly:floor_v0v0": {
+      "textures": "textures/blocks/floor_v0v0"
+    },
+    "anomaly:light_x": {
+      "textures": "textures/blocks/light_x"
+    },
+    "anomaly:light_z": {
+      "textures": "textures/blocks/light_z"
+    },
+    "anomaly:wall_base": {
+      "textures": "textures/blocks/wall_base"
+    },
+    "anomaly:wall_tile": {
+      "textures": "textures/blocks/wall_tile"
+    }
+  }
+}

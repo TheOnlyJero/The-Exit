@@ -1,0 +1,20 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:block": {
+    "description": {
+      "identifier": "anomaly:ceiling_x",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "anomaly:ceiling_x",
+          "render_method": "opaque"
+        }
+      }
+    }
+  }
+}

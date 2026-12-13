@@ -1,0 +1,25 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:block": {
+    "description": {
+      "identifier": "anomaly:light_x",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "anomaly:ceiling_z",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "anomaly:light_x",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_emission": 15
+    }
+  }
+}

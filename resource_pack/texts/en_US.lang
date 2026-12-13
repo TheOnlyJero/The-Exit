@@ -1,0 +1,12 @@
+tile.anomaly:ceiling_x.name=Station Ceiling X
+tile.anomaly:ceiling_z.name=Station Ceiling Z
+tile.anomaly:floor_0000.name=Station Floor
+tile.anomaly:floor_00d0.name=Station Floor
+tile.anomaly:floor_00hh.name=Station Floor
+tile.anomaly:floor_glare.name=Station Floor
+tile.anomaly:floor_v0dh.name=Station Floor
+tile.anomaly:floor_v0v0.name=Station Floor
+tile.anomaly:light_x.name=Station Light X
+tile.anomaly:light_z.name=Station Light Z
+tile.anomaly:wall_base.name=Station Wall Base
+tile.anomaly:wall_tile.name=Station Wall Tile

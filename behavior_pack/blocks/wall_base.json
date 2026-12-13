@@ -1,0 +1,28 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:block": {
+    "description": {
+      "identifier": "anomaly:wall_base",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "anomaly:wall_base",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "anomaly:wall_tile",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "anomaly:wall_tile",
+          "render_method": "opaque"
+        }
+      }
+    }
+  }
+}

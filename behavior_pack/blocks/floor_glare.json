@@ -1,0 +1,20 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:block": {
+    "description": {
+      "identifier": "anomaly:floor_glare",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "anomaly:floor_glare",
+          "render_method": "opaque"
+        }
+      }
+    }
+  }
+}

@@ -7,11 +7,11 @@ https://app.notion.com/p/435200c1dabe8172b17ad6810b893dac
 Bedrock 26.70, `@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0. No Beta APIs, custom dimensions or JSON UI.
 
 ## Build
-`python3 tools/build_structures.py` regenerates the structures. `python3 tools/package.py` writes `dist/anomaly.mcaddon`.
+`python3 tools/build_structures.py` regenerates the structures and block files. `CODIXEL=<codixel>/core/pixel.js node tools/build_textures.js` redraws the textures. `python3 tools/package.py` writes `dist/anomaly.mcaddon`.
 
 ## Milestone 1 status
 - [x] Step 1: packs, manifests, load check (not yet tested in-game)
-- [x] Step 2: ticket gates and 5-copy corridor (not yet tested in-game). Booth and clock wait for references
+- [x] Step 2: ticket gates, custom blocks and 5 zigzag corridor copies (not yet tested in-game). Booth and clock wait for references
 - [ ] Group shift
 - [ ] Logbook and report form
 - [ ] Anomaly registry and 3 anomalies
@@ -31,3 +31,8 @@ Bedrock 26.70, `@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0. No Beta
 - All pixel art is made with the codixel skill.
 - Vanilla look. No outlines on textures, except item sprites.
 - Ask for a reference before adding anything new.
+
+## Layout and look (approved 2026-12-13)
+- Each corridor copy is a zigzag: 6-block entry, turn, 24-block hall, turn, 6-block exit. The group shift moves by one copy (x 29, z 17).
+- Custom blocks, shaded like vanilla textures. The yellow line is square tiles on the floor grid.
+- Still to do: steel door and turnstile models, posters, booth, clock.

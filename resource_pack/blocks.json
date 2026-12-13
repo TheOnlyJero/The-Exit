@@ -1,0 +1,43 @@
+{
+  "format_version": [
+    1,
+    1,
+    0
+  ],
+  "anomaly:ceiling_x": {
+    "sound": "stone"
+  },
+  "anomaly:ceiling_z": {
+    "sound": "stone"
+  },
+  "anomaly:floor_0000": {
+    "sound": "stone"
+  },
+  "anomaly:floor_00d0": {
+    "sound": "stone"
+  },
+  "anomaly:floor_00hh": {
+    "sound": "stone"
+  },
+  "anomaly:floor_glare": {
+    "sound": "stone"
+  },
+  "anomaly:floor_v0dh": {
+    "sound": "stone"
+  },
+  "anomaly:floor_v0v0": {
+    "sound": "stone"
+  },
+  "anomaly:light_x": {
+    "sound": "stone"
+  },
+  "anomaly:light_z": {
+    "sound": "stone"
+  },
+  "anomaly:wall_base": {
+    "sound": "stone"
+  },
+  "anomaly:wall_tile": {
+    "sound": "stone"
+  }
+}

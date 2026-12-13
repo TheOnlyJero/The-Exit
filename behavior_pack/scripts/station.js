@@ -13,7 +13,7 @@ export function buildStation(player) {
   };
   for (const piece of PIECES) {
     world.structureManager.place(piece.id, player.dimension, {
-      x: origin.x,
+      x: origin.x + piece.x,
       y: origin.y,
       z: origin.z + piece.z,
     });
