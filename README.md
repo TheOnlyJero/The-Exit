@@ -12,7 +12,7 @@ Bedrock 26.70, `@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0. No Beta
 ## Milestone 1 status
 - [x] Step 1: packs, manifests, load check (not yet tested in-game)
 - [x] Step 2: ticket gates, custom blocks and 5 zigzag corridor copies (not yet tested in-game). Booth and clock wait for references
-- [ ] Group shift
+- [x] Step 3: group shift (simulated, not yet tested in-game). `/scriptevent anomaly:debug` shows copy and shift counts
 - [ ] Logbook and report form
 - [ ] Anomaly registry and 3 anomalies
 - [ ] Run manager, strike feedback, saved state
@@ -36,3 +36,7 @@ Bedrock 26.70, `@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0. No Beta
 - Each corridor copy is a zigzag: 6-block entry, turn, 24-block hall, turn, 6-block exit. The group shift moves by one copy (x 29, z 17).
 - Custom blocks, shaded like vanilla textures. The yellow line is square tiles on the floor grid.
 - Still to do: steel door and turnstile models, posters, booth, clock.
+
+## Group shift rules
+- A trip ends when the whole party is at one end (gates resets the back-shift count, copy 5 the forward count).
+- A shift is held while anyone would see the gates or the last door before or after it.

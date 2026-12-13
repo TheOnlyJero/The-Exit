@@ -4,14 +4,14 @@
     "name": "Anomaly RP",
     "description": "Anomaly horror prototype",
     "uuid": "11e7e280-41fe-47b7-abeb-731ce6d8bef5",
-    "version": [0, 3, 0],
+    "version": [0, 4, 0],
     "min_engine_version": [1, 26, 70]
   },
   "modules": [
     {
       "type": "resources",
       "uuid": "bd5cf994-380e-4a52-8a56-7b506a25d41d",
-      "version": [0, 3, 0]
+      "version": [0, 4, 0]
     }
   ]
 }

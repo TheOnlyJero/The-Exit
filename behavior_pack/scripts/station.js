@@ -2,6 +2,15 @@ import { world } from "@minecraft/server";
 import { PIECES, START } from "./config.js";
 
 const ORIGIN_KEY = "anomaly:origin";
+const DIMENSION_KEY = "anomaly:dimension";
+
+/** Where the Station was built, or undefined before setup. Saved with the world. */
+export function getStation() {
+  const origin = world.getDynamicProperty(ORIGIN_KEY);
+  const id = world.getDynamicProperty(DIMENSION_KEY);
+  if (typeof origin !== "object" || typeof id !== "string") return undefined;
+  return { origin, dimension: world.getDimension(id) };
+}
 
 /** Builds the Station around the player, so that they end up standing on the start cell. */
 export function buildStation(player) {
@@ -19,6 +28,7 @@ export function buildStation(player) {
     });
   }
   world.setDynamicProperty(ORIGIN_KEY, origin);
+  world.setDynamicProperty(DIMENSION_KEY, player.dimension.id);
   sendToStart(origin, player.dimension);
   return origin;
 }
