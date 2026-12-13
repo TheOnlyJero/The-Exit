@@ -1,0 +1,306 @@
+{
+  "namespace": "server_form",
+  "main_screen_content": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "server_form_factory": {
+          "type": "factory",
+          "control_ids": {
+            "long_form": "@server_form.anomaly_long_form_switch",
+            "custom_form": "@server_form.custom_form"
+          }
+        }
+      }
+    ]
+  },
+  "anomaly_long_form_switch": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "vanilla@server_form.anomaly_vanilla_form": {}
+      },
+      {
+        "book@server_form.anomaly_book": {}
+      }
+    ]
+  },
+  "anomaly_vanilla_form": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "bindings": [
+      {
+        "binding_name": "#title_text"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#title_text - '§a§n§r') = #title_text)",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "form@server_form.long_form": {}
+      }
+    ]
+  },
+  "anomaly_book": {
+    "type": "image",
+    "texture": "textures/ui/anomaly_logbook",
+    "size": [
+      150,
+      190
+    ],
+    "layer": 2,
+    "bindings": [
+      {
+        "binding_name": "#title_text"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#title_text - '§a§n§r') = #title_text))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "question": {
+          "type": "label",
+          "text": "#form_text",
+          "color": [
+            0.09,
+            0.09,
+            0.09
+          ],
+          "layer": 2,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            5,
+            40
+          ],
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            }
+          ]
+        }
+      },
+      {
+        "rows": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "size": [
+            122,
+            "100%c"
+          ],
+          "layer": 2,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            19,
+            53
+          ],
+          "factory": {
+            "name": "buttons",
+            "control_ids": {
+              "button": "@server_form.anomaly_row"
+            }
+          },
+          "collection_name": "form_buttons",
+          "bindings": [
+            {
+              "binding_name": "#form_button_contents",
+              "binding_name_override": "#collection_length"
+            }
+          ]
+        }
+      },
+      {
+        "close@server_form.anomaly_close": {}
+      }
+    ]
+  },
+  "anomaly_row@common.button": {
+    "$pressed_button_name": "button.form_button_click",
+    "size": [
+      122,
+      20
+    ],
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "controls": [
+      {
+        "default": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "controls": [
+            {
+              "text": {
+                "type": "label",
+                "text": "#form_button_text",
+                "color": [
+                  0.09,
+                  0.09,
+                  0.09
+                ],
+                "layer": 2,
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  18,
+                  0
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "textures/ui/anomaly_row_hover",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "controls": [
+            {
+              "text": {
+                "type": "label",
+                "text": "#form_button_text",
+                "color": [
+                  0.09,
+                  0.09,
+                  0.09
+                ],
+                "layer": 2,
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  18,
+                  0
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "texture": "textures/ui/anomaly_row_hover",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "controls": [
+            {
+              "text": {
+                "type": "label",
+                "text": "#form_button_text",
+                "color": [
+                  0.09,
+                  0.09,
+                  0.09
+                ],
+                "layer": 2,
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  18,
+                  0
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "anomaly_close@common.button": {
+    "$pressed_button_name": "button.menu_exit",
+    "size": [
+      20,
+      10
+    ],
+    "layer": 3,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      122,
+      176
+    ],
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "texture": "textures/ui/anomaly_close"
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "texture": "textures/ui/anomaly_close_hover"
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "texture": "textures/ui/anomaly_close_hover"
+        }
+      }
+    ]
+  }
+}

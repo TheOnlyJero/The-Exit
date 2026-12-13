@@ -4,6 +4,8 @@ import { ActionFormData } from "@minecraft/server-ui";
 const CLOSED = "anomaly:logbook";
 const OPEN = "anomaly:logbook_open";
 const COOLDOWN_TICKS = 60;
+// Invisible mark: the resource pack draws forms with this title as the book page.
+const BOOK_TITLE = "§a§n§rLogbook";
 
 export const ZONES = [
   ["entrance_hall", "Entrance hall"],
@@ -66,8 +68,9 @@ export function ensureLogbook(player) {
 }
 
 async function ask(player, title, options) {
-  const form = new ActionFormData().title("Logbook").body(title);
-  for (const [, label] of options) form.button(label);
+  const form = new ActionFormData().title(BOOK_TITLE).body(title.toUpperCase());
+  // the page has exactly six ruled rows
+  for (const [, label] of options) form.button(label.toUpperCase());
   const { canceled, selection } = await form.show(player);
   return canceled || selection === undefined ? undefined : options[selection];
 }
